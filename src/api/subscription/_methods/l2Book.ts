@@ -18,6 +18,8 @@ export const L2BookRequest = /* @__PURE__ */ (() => {
     nSigFigs: v.nullish(v.picklist([2, 3, 4, 5])),
     /** Mantissa for aggregation (if `nSigFigs` is 5). */
     mantissa: v.nullish(v.picklist([2, 5])),
+    //** How fast the snapshots should be pushed (if `fast` is true 5 levels every 0.5 seconds else 20 levels every 5 seconds) */
+    fast: v.optional(v.boolean(), false),
   });
 })();
 export type L2BookRequest = v.InferOutput<typeof L2BookRequest>;
